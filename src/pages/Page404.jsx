@@ -1,12 +1,20 @@
-import {Link} from 'react-router'
+import { Link } from 'react-router'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 function Page404() {
   return (
-    <div>
-      <h1>404</h1>
-      <p>Página não encontrada</p>
-        <Link to="/">Voltar para a página inicial</Link>
-    </div>
+    <>
+      <Header />
+      <div className="pagina">
+        <div className="vazio">
+          <p className="vazio__titulo">404</p>
+          <p>Página não encontrada</p>
+          <Link className="btn" to="/home">Voltar para as vagas</Link>
+        </div>
+      </div>
+      <Footer />
+    </>
   );
 }
 

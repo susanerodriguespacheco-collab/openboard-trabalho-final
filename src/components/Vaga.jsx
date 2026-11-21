@@ -1,84 +1,122 @@
+import { useState } from "react";
 import vagalist from "../data/vaga.js";
+import grupos from "../data/filtros.js";
 import VagaCard from "./VagaCard.jsx";
 
+const filtrosVazios = { tipo: [], area: [], localizacao: [] };
+
 function Vagas() {
-    return(
-        <>
-        <main>
-            <div className="conteudo__header">
-                <h2>Últimas vagas</h2>
-                <span>7 vagas - atualizado agora</span>
-            </div>
+    // Cada grupo guarda a lista de opções marcadas
+    const [filtros, setFiltros] = useState(filtrosVazios);
+    const [busca, setBusca] = useState("");
+    const [mostrarFiltros, setMostrarFiltros] = useState(false);
 
-         {
-            vagalist.map((vaga) => (
-                <VagaCard
-                    id={vaga.id}
-                    key={vaga.id}
-                    empresa={vaga.empresa}  
-                    cargo={vaga.cargo}
-                    salario={vaga.salario}
-                    modelo={vaga.modelo}
-                    tempo={vaga.tempo}
-                />
-            ))
-         }
-
-
-
-
-        </main>
-
-        <aside>
-            <div className="conteudo__header">
-                <h3>Filtros</h3>
-                <a id ="btn-limpar" href="">limpar</a>
-            </div>
-            <div className=" alert">
-                filtros limpar!
-            </div>
-
-            <div className="conteudo__filter">
-                <p>Tipo de vaga</p>
-
-                <label htmlFor="ck-efetivo">
-                    <input  className="filtro" type="checkbox" name="ck-efetivo" id="ck-efetivo" /> Efetivo
-                </label>
-                <label htmlFor="ck-estagio">
-                    <input className="filtro" type="checkbox" name="ck-estagio" id="ck-estagio" /> Estágio
-                </label>
-                <label htmlFor="ck-meio">
-                    <input className="filtro" type="checkbox" name="ck-meio" id="ck-meio" /> Meio período
-                </label>
-            </div>
-            <div className="conteudo__filter">
-                <p>Área</p>
-
-                <label htmlFor="ck-engenharia">
-                    <input className = "filtro" type="checkbox" name="ck-engenharia" id="ck-engenharia" /> Engenharia
-                </label>
-                <label htmlFor="ck-design">
-                    <input className = "filtro" type="checkbox" name="ck-design" id="ck-design" /> Design
-                </label>
-                <label htmlFor="ck-gestao">
-                    <input className = "filtro" type="checkbox" name="ck-gestao" id="ck-gestao" /> Gestão
-                </label>
-            </div>
-            <div className="conteudo__filter">
-                <p>Localização</p>
-
-                <label htmlFor="ck-sp">
-                    <input className = "filtro" type="checkbox" name="ck-sp" id="ck-sp" /> São Paulo
-                </label>
-                <label htmlFor="ck-sc">
-                    <input className = "filtro" type="checkbox" name="ck-sc" id="ck-sc" /> Santa Catarina
-                </label>
-                <label htmlFor="ck-rs">
-                    <input className = "filtro" type="checkbox" name="ck-rs" id="ck-rs" /> Rio Grande do Sul
-                </label>
-            </div>
-        </aside>
-    </>  
-    )
+    function alternarFiltro(campo, opcao) {
+        const marcados = filtros[campo];
+        const novos = marcados.includes(opcao)
+            ? marcados.filter((item) => item !== opcao) // desmarca
+            : [...marcados, opcao];                      // marca
+        setFiltros({ ...filtros, [campo]: novos });
     }
-    export default Vagas;
+
+    function limpar(e) {
+        e.preventDefault();
+        setFiltros(filtrosVazios);
+        setBusca("");
+    }
+
+    const termo = busca.trim().toLowerCase();
+
+    // AND entre grupos (every) / OR dentro do grupo (includes)
+    const vagasFiltradas = vagalist.filter((vaga) => {
+        const passaFiltros = grupos.every((grupo) => {
+            const marcados = filtros[grupo.campo];
+            return marcados.length === 0 || marcados.includes(vaga[grupo.campo]);
+        });
+        const passaBusca =
+            termo === "" ||
+            vaga.cargo.toLowerCase().includes(termo) ||
+            vaga.empresa.toLowerCase().includes(termo);
+        return passaFiltros && passaBusca;
+    });
+
+    const totalMarcados = grupos.reduce((soma, g) => soma + filtros[g.campo].length, 0);
+    const qtd = vagasFiltradas.length;
+
+    return (
+        <>
+            <main>
+                <div className="conteudo__header">
+                    <h2>Últimas vagas</h2>
+                    <span>{qtd} {qtd === 1 ? "vaga" : "vagas"} · atualizado agora</span>
+                </div>
+
+                <input
+                    className="form__input busca"
+                    type="search"
+                    value={busca}
+                    onChange={(e) => setBusca(e.target.value)}
+                    placeholder="Buscar por cargo ou empresa"
+                />
+
+                <button
+                    className="btn btn--outline btn--filtros"
+                    onClick={() => setMostrarFiltros(!mostrarFiltros)}
+                >
+                    {mostrarFiltros ? "Esconder filtros" : "Mostrar filtros"}
+                    {totalMarcados > 0 && ` (${totalMarcados})`}
+                </button>
+
+                {qtd === 0 ? (
+                    <div className="vazio">
+                        <span className="vazio__icone">🔍</span>
+                        <p className="vazio__titulo">Nenhuma vaga encontrada</p>
+                        <p>Tente remover alguns filtros.</p>
+                        <button className="btn" onClick={limpar}>Limpar filtros</button>
+                    </div>
+                ) : (
+                    vagasFiltradas.map((vaga, indice) => (
+                        <VagaCard
+                            key={vaga.id}
+                            id={vaga.id}
+                            empresa={vaga.empresa}
+                            cargo={vaga.cargo}
+                            salario={vaga.salario}
+                            tipo={vaga.tipo}
+                            area={vaga.area}
+                            localizacao={vaga.localizacao}
+                            modelo={vaga.modelo}
+                            publicada={vaga.publicada}
+                            ordem={indice}
+                        />
+                    ))
+                )}
+            </main>
+
+            <aside className={mostrarFiltros ? "aberto" : ""}>
+                <div className="conteudo__header">
+                    <h3>Filtros</h3>
+                    <a id="btn-limpar" href="#" onClick={limpar}>limpar</a>
+                </div>
+
+                {grupos.map((grupo) => (
+                    <div className="conteudo__filter" key={grupo.campo}>
+                        <p>{grupo.titulo}</p>
+                        {grupo.opcoes.map((opcao) => (
+                            <label key={opcao}>
+                                <input
+                                    type="checkbox"
+                                    checked={filtros[grupo.campo].includes(opcao)}
+                                    onChange={() => alternarFiltro(grupo.campo, opcao)}
+                                />{" "}
+                                {opcao}
+                            </label>
+                        ))}
+                    </div>
+                ))}
+            </aside>
+        </>
+    );
+}
+
+export default Vagas;
