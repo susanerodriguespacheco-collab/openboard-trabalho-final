@@ -12,15 +12,6 @@ const cores = [
     { fundo: "#ffedd5", texto: "#c2410c" }, // laranja
 ];
 
-// Duas iniciais: "Tech Solutions" -> "TS" / "Criativa" -> "CR"
-function iniciais(empresa) {
-    const palavras = empresa.trim().split(" ");
-    if (palavras.length >= 2) {
-        return (palavras[0].charAt(0) + palavras[1].charAt(0)).toUpperCase();
-    }
-    return empresa.slice(0, 2).toUpperCase();
-}
-
 // A mesma empresa sempre recebe a mesma cor
 function corDaEmpresa(empresa) {
     let soma = 0;

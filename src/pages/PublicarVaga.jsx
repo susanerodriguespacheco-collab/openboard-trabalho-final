@@ -17,6 +17,9 @@ const vagaVazia = {
     descricao: "",
 };
 
+// Função vazia: marca o lugar onde o envio ao servidor aconteceria
+function salvar() {}
+
 function PublicarVaga() {
     const navigate = useNavigate();
     const [vaga, setVaga] = useState(vagaVazia);
@@ -41,7 +44,8 @@ function PublicarVaga() {
             return;
         }
 
-        salvarVaga(vaga);
+        salvar(vaga);
+        salvarVaga(vaga); // melhoria: a vaga nova já aparece na lista (localStorage)
         setErro("");
         setSucesso("Vaga publicada com sucesso! Voltando para a página inicial...");
         setVaga(vagaVazia);
