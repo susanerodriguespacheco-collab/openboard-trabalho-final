@@ -9,22 +9,16 @@ Grupo: Susane Rodrigues Pacheco e Filipi Dos Santos Florentino
 - **Cards de vaga**: borda, sombra e leve elevação ao passar o mouse. Os cards entram na tela um após o outro, e as informações aparecem em etiquetas, com o salário destacado em verde.
 - **Etiquetas por área**: Engenharia, Design e Gestão têm cores diferentes, para identificar a área de relance.
 - **Faixa da newsletter**: bloco em degradê com cantos arredondados.
-- **Depoimentos**: aspas grandes, iniciais coloridas de cada pessoa e leve elevação ao passar o mouse.
-- **Login e cadastro**: fundo em degradê e cartão com sombra.
-- **Footer escuro** e **header translúcido** com desfoque.
+- **Depoimentos**: cartões que se ajustam ao tamanho da tela, com aspas grandes, a inicial colorida de cada pessoa e leve elevação ao passar o mouse.
+- **Login e cadastro**: formulário centralizado em um cartão com sombra, sobre fundo em degradê.
+- **Footer escuro** e **header translúcido** com desfoque, fixo no topo durante a rolagem.
 - **Acessibilidade**: quem configurou o sistema para reduzir movimento não vê as animações (`prefers-reduced-motion`).
-- **Cards de vaga**: borda, sombra e leve elevação ao passar o mouse. As informações aparecem em etiquetas, com o salário destacado em verde.
 - **Painel de filtros**: fica em uma caixa própria e acompanha a rolagem da página.
 - **Empty State**: caixa com borda tracejada, ícone animado, título "Nenhuma vaga encontrada" e um botão para limpar os filtros.
 - **Página de detalhes**: cabeçalho com ícone grande e um quadro com salário, tipo, área, modelo e localização, que se ajusta ao tamanho da tela.
-- **Faixa da newsletter**: bloco em degradê com cantos arredondados.
-- **Depoimentos**: cartões que se ajustam ao tamanho da tela, com aspas grandes, a inicial colorida de cada pessoa e leve elevação ao passar o mouse.
-- **Login e cadastro**: formulário centralizado em um cartão com sombra, sobre fundo em degradê.
 - **Formulários**: foco visível nos campos, mensagens de erro e sucesso coloridas e campos em duas colunas (uma no celular).
-- **Footer escuro** e **header translúcido**, fixo no topo durante a rolagem.
 - **Espaçamentos da Home**: largura máxima do conteúdo e espaçamentos padronizados.
 - **Responsividade**: header, cards, filtros, detalhes e formulário revisados para celular.
-- **Acessibilidade**: quem configurou o sistema para reduzir movimento não vê as animações (`prefers-reduced-motion`).
 - **CSS**: corrigidos erros que existiam (`border-radius: 1px sold`, `8 px`).
 
 ## Melhorias de funcionalidade
@@ -35,8 +29,6 @@ Grupo: Susane Rodrigues Pacheco e Filipi Dos Santos Florentino
 - **Vagas publicadas aparecem na lista**: além de chamar a função vazia `salvar()` (o lugar do envio ao servidor), a vaga publicada fica guardada no navegador (`localStorage`) e entra no topo da lista, com id novo e publicação "agora". Depois da mensagem de sucesso, o site volta sozinho para a Home.
 - **Próxima vaga / Vaga anterior**: botões na página de detalhes para navegar entre as vagas sem voltar para a lista.
 - **Busca por texto**: campo que procura por cargo ou empresa e funciona junto com os filtros (AND). O contador e o Empty State também consideram a busca.
-- **Faixa de números na Home**: mostra quantas vagas, empresas, vagas remotas e estados existem. É calculada a partir da lista de vagas com `Set` e `.filter()`, então se atualiza sozinha quando entram vagas novas.
-- **Botão "Ver vagas"**: no topo da Home, leva direto para a lista de vagas.
 - **Filtros no celular**: antes os filtros sumiam no celular (`display: none`). Agora abrem pelo botão "Mostrar filtros", que mostra quantos filtros estão marcados.
 - **Limpar filtros pelo Empty State**: o botão volta para a lista completa com um clique.
 - **Campos com erro destacados**: em Publicar vaga, os campos vazios ficam com borda vermelha, além da mensagem de erro.
