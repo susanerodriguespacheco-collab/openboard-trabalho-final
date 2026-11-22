@@ -9,7 +9,7 @@ function Page404() {
       <div className="pagina">
         <div className="vazio">
           <p className="vazio__titulo">404</p>
-          <p>Página não encontrada</p>
+          <p>A página não encontrada</p>
           <Link className="btn" to="/home">Voltar para as vagas</Link>
         </div>
       </div>
