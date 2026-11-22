@@ -1,47 +1,47 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
-const formVazio = { nome: "", email: "", senha: "", confirmar: "" };
+const cadastroVazio = { nome: "", email: "", senha: "", confirmar: "" };
 
-// Função vazia: marca o lugar onde o cadastro seria enviado ao servidor
+// Função vazia: marca o lugar onde o envio ao servidor aconteceria
 function cadastrar() {}
 
 function Cadastro() {
     const navigate = useNavigate();
-    const [form, setForm] = useState(formVazio);
+    const [dados, setDados] = useState(cadastroVazio);
     const [erro, setErro] = useState("");
     const [sucesso, setSucesso] = useState("");
 
     function alterar(e) {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    }
-
-    function validar() {
-        const vazio = Object.keys(form).some((campo) => form[campo].trim() === "");
-        if (vazio) return "Preencha todos os campos.";
-        if (!form.email.includes("@")) return "Informe um e-mail válido.";
-        if (form.senha.length < 6) return "A senha precisa ter pelo menos 6 caracteres.";
-        if (form.senha !== form.confirmar) return "As senhas não são iguais.";
-        return "";
+        setDados({ ...dados, [e.target.name]: e.target.value });
     }
 
     function handleSubmit(e) {
         e.preventDefault();
 
-        const mensagem = validar();
+        // Validações, uma de cada vez
+        let mensagem = "";
+        if (Object.values(dados).some((valor) => valor.trim() === "")) {
+            mensagem = "Preencha todos os campos.";
+        } else if (!dados.email.includes("@")) {
+            mensagem = "Digite um e-mail válido.";
+        } else if (dados.senha.length < 6) {
+            mensagem = "A senha precisa ter pelo menos 6 caracteres.";
+        } else if (dados.senha !== dados.confirmar) {
+            mensagem = "As senhas não são iguais.";
+        }
+
         if (mensagem) {
             setErro(mensagem);
             setSucesso("");
             return;
         }
 
-        cadastrar(form);
+        cadastrar(dados);
         setErro("");
-        setSucesso("Cadastro realizado! Redirecionando para o login...");
-        setForm(formVazio);
-
-        // Volta para o login depois de 2 segundos
-        setTimeout(() => navigate("/"), 2000);
+        setSucesso("Cadastro feito! Levando você para o login…");
+        setDados(cadastroVazio);
+        setTimeout(() => navigate("/"), 1500);
     }
 
     return (
@@ -51,16 +51,16 @@ function Cadastro() {
                 <h3>Criar conta</h3>
 
                 <label htmlFor="nome">Nome</label>
-                <input id="nome" className="form__input" name="nome" value={form.nome} onChange={alterar} placeholder="Seu nome" />
+                <input id="nome" name="nome" className="form__input" value={dados.nome} onChange={alterar} placeholder="Seu nome" />
 
-                <label htmlFor="email">Email</label>
-                <input id="email" className="form__input" type="email" name="email" value={form.email} onChange={alterar} placeholder="seu@email.com" />
+                <label htmlFor="email">E-mail</label>
+                <input id="email" name="email" type="email" className="form__input" value={dados.email} onChange={alterar} placeholder="seu@email.com" />
 
                 <label htmlFor="senha">Senha</label>
-                <input id="senha" className="form__input" type="password" name="senha" value={form.senha} onChange={alterar} placeholder="mínimo 6 caracteres" />
+                <input id="senha" name="senha" type="password" className="form__input" value={dados.senha} onChange={alterar} placeholder="Mínimo 6 caracteres" />
 
                 <label htmlFor="confirmar">Confirmar senha</label>
-                <input id="confirmar" className="form__input" type="password" name="confirmar" value={form.confirmar} onChange={alterar} placeholder="repita a senha" />
+                <input id="confirmar" name="confirmar" type="password" className="form__input" value={dados.confirmar} onChange={alterar} placeholder="Repita a senha" />
 
                 {erro && <p className="msg msg--erro">{erro}</p>}
                 {sucesso && <p className="msg msg--sucesso">{sucesso}</p>}

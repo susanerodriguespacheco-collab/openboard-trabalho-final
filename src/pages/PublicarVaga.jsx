@@ -5,6 +5,9 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import grupos from "../data/filtros.js";
 
+// Função vazia: marca o lugar onde o envio ao servidor aconteceria (pedido do professor)
+function salvar() {}
+
 // Todos os campos de uma vaga, exceto id e publicada
 const vagaVazia = {
     empresa: "",
@@ -16,9 +19,6 @@ const vagaVazia = {
     modelo: "",
     descricao: "",
 };
-
-// Função vazia: marca o lugar onde o envio ao servidor aconteceria
-function salvar() {}
 
 function PublicarVaga() {
     const navigate = useNavigate();
@@ -44,8 +44,8 @@ function PublicarVaga() {
             return;
         }
 
-        salvar(vaga);
-        salvarVaga(vaga); // melhoria: a vaga nova já aparece na lista (localStorage)
+        salvar(vaga);      // envio ao servidor (vazio)
+        salvarVaga(vaga);  // melhoria: guarda a vaga no navegador para aparecer na lista
         setErro("");
         setSucesso("Vaga publicada com sucesso! Voltando para a página inicial...");
         setVaga(vagaVazia);

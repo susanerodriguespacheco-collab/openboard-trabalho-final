@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { paraClasse } from "../utils/estilo.js";
 
 // Pares de cor: fundo claro + letra escura do mesmo tom
 const cores = [
@@ -19,13 +20,13 @@ function corDaEmpresa(empresa) {
     return cores[soma % cores.length];
 }
 
-function VagaCard({ id, empresa, cargo, salario, tipo, area, localizacao, modelo, publicada }) {
+function VagaCard({ id, empresa, cargo, salario, tipo, area, localizacao, modelo, publicada, ordem }) {
     // Ícone: primeira letra do nome da empresa, calculada a partir do dado
     const inicial = empresa.charAt(0).toUpperCase();
     const cor = corDaEmpresa(empresa);
 
     return (
-        <div className="card">
+        <div className="card" style={{ animationDelay: `${ordem * 60}ms` }}>
             <div
                 className="card__avatar"
                 style={{
@@ -37,7 +38,6 @@ function VagaCard({ id, empresa, cargo, salario, tipo, area, localizacao, modelo
                     fontSize: "22px",
                     fontWeight: "bold",
                     fontFamily: "Arial, Helvetica, sans-serif",
-                    letterSpacing: "0.5px",
                     boxShadow: "none",
                 }}
             >
@@ -50,7 +50,7 @@ function VagaCard({ id, empresa, cargo, salario, tipo, area, localizacao, modelo
                 <div className="card__tags">
                     <span className="tag tag--destaque">{salario}</span>
                     <span className="tag">{tipo}</span>
-                    <span className="tag">{area}</span>
+                    <span className={`tag tag--${paraClasse(area)}`}>{area}</span>
                     <span className="tag">{modelo}</span>
                     <span className="tag">{localizacao}</span>
                 </div>
