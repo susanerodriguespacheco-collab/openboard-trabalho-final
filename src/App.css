@@ -780,8 +780,15 @@ header {
 
 .hero--destaque .msg--erro {
     background-color: #fee2e2;
+    color: #b91c1c;
+    font-weight: bold;
 }
 
+.hero--destaque .msg--sucesso {
+    background-color: #dcfce7;
+    color: #15803d;
+    font-weight: bold;
+}
 /* Cards entram na tela um após o outro */
 .card {
     animation: subir 0.45s ease both;
@@ -965,4 +972,31 @@ footer a:hover {
     .hero--destaque h2 {
         font-size: 28px;
     }
+}
+
+/* =========================================================
+   Curva de velocidade das animações (pedido do professor)
+   cubic-bezier: suave na entrada e na saída
+   ========================================================= */
+.btn,
+.card,
+.depoimento,
+.conteudo__filter label,
+.detalhe__grid div {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card,
+.detalhe,
+.login__form,
+.hero--principal h2,
+.hero--principal p,
+.hero__acoes,
+.numeros {
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero--principal::before,
+.hero--principal::after {
+    animation-timing-function: ease-in-out;
 }

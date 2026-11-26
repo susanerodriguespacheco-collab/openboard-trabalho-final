@@ -20,6 +20,8 @@ Grupo: Susane Rodrigues Pacheco e Filipi Dos Santos Florentino
 - **Espaçamentos da Home**: largura máxima do conteúdo e espaçamentos padronizados.
 - **Responsividade**: header, cards, filtros, detalhes e formulário revisados para celular.
 - **CSS**: corrigidos erros que existiam (`border-radius: 1px sold`, `8 px`).
+- **Rolagem suave com ease-in-out**: o botão "Ver vagas" desliza até a lista em 1,2 segundo, começando devagar, acelerando e terminando devagar (função `easeInOut` com `requestAnimationFrame`).
+- **Curvas de animação**: botões, cards, depoimentos e entradas de tela usam `cubic-bezier(0.4, 0, 0.2, 1)`, e as bolhas do topo usam `ease-in-out`, para movimentos mais naturais.
 
 ## Melhorias de funcionalidade
 - **Faixa de números na Home**: mostra quantas vagas, empresas, vagas remotas e estados existem. É calculada a partir da lista de vagas com `Set` e `.filter()`, então se atualiza sozinha quando entram vagas novas.
