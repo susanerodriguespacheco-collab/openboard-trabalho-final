@@ -1,4 +1,4 @@
-
+// Todos os filtros
 const grupos = [
     {
         campo: "tipo",
