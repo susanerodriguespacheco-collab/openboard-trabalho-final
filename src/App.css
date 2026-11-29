@@ -974,10 +974,9 @@ footer a:hover {
     }
 }
 
-/* =========================================================
-   Curva de velocidade das animações (pedido do professor)
-   cubic-bezier: suave na entrada e na saída
-   ========================================================= */
+/* ---------- Animações ---------- */
+  /* Curva de velocidade das animações (pedido do professor) */
+  /* cubic-bezier: suave na entrada e na saída */
 .btn,
 .card,
 .depoimento,
