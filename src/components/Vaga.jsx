@@ -27,7 +27,12 @@ function Vagas() {
 
     const termo = busca.trim().toLowerCase();
 
-    // AND entre grupos (every) / OR dentro do grupo (includes)
+    // AND entre grupos (every) / OR dentro do grupo (includes)  
+    // filter: percorre a lista de vagas e retorna uma nova lista
+    // contendo somente as vagas que atendem aos critérios.
+    // every: verifica se todas as condições dos filtros são atendidas.
+    // Retorna verdadeiro (true) ou falso (false).
+    // Deixa o código mais simples, legível e compacto.
     const vagasFiltradas = vagalist.filter((vaga) => {
         const passaFiltros = grupos.every((grupo) => {
             const marcados = filtros[grupo.campo];
